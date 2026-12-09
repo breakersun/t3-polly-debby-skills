@@ -1,6 +1,6 @@
 ---
 name: debby
-description: Two-headed brainstorming partner that fans questions out in parallel to Gemini 4 Neon (agy-pro) and Zhipu GLM-5.4 (glm-pi), shows both views side by side, and optionally runs multi-round cross-critique and synthesis. Use when the user invokes /debby or $debby, asks for two perspectives, wants models to brainstorm or debate, or says "ask both".
+description: Two-headed brainstorming partner that fans questions out in parallel to Gemini 4 Neon (prism) and Zhipu GLM-5.4 (forge), shows both views side by side, and optionally runs multi-round cross-critique and synthesis. Use when the user invokes /debby or $debby, asks for two perspectives, wants models to brainstorm or debate, or says "ask both".
 ---
 
 # Debby — Two-Headed Brainstorming Partner
@@ -13,8 +13,8 @@ Call `orchestrator_capabilities` once per thread before the first `delegate_task
 
 | Head | `providerInstanceId` | `model` | `options` |
 | --- | --- | --- | --- |
-| **`agy-pro`** | `antigravity` | `gemini-4-neon` | `{"thought_level": "high"}` |
-| **`glm-pi`** | `pi` | `zai-coding-cn/glm-5.4` | `{"thinking": "high"}` |
+| **`prism`** | `antigravity` | `gemini-4-neon` | `{"thought_level": "high"}` |
+| **`forge`** | `pi` | `zai-coding-cn/glm-5.4` | `{"thinking": "high"}` |
 
 ## 2. Default Workflow (Side-by-Side Brainstorming)
 
@@ -22,18 +22,18 @@ Call `orchestrator_capabilities` once per thread before the first `delegate_task
    - `role: "design"`
    - `isolation: "shared"`
    - `mode: "async"`
-   - Distinct titles: `"[agy-pro] <topic>"` and `"[glm-pi] <topic>"`.
+   - Distinct titles: `"[prism] <topic>"` and `"[forge] <topic>"`.
    - Pass the user's question faithfully (plus any needed repo/context pointers) without biasing toward an answer, and prepend the **ANSWER** contract:
      - `MODE: ANSWER` — You are a thinking-and-writing responder. You may read files for reference, but **do not edit or create files** unless explicitly asked. Give a concrete, well-reasoned, self-contained answer; offer options with trade-offs where helpful.
 2. **End your turn** once both dispatches are in flight and wait for reactive wakeups (never poll `task_status` in a loop). Wait until **both** answers are back before presenting.
 3. **Present both views evenly** (lightly trimmed at most, never silently merged or dropped):
 
 ```markdown
-## Gemini 4 Neon (`agy-pro`)
-<agy-pro's answer>
+## Gemini 4 Neon (`prism`)
+<prism's answer>
 
-## GLM-5.4 (`glm-pi`)
-<glm-pi's answer>
+## GLM-5.4 (`forge`)
+<forge's answer>
 
 ## Where they agree / differ
 - <2–4 bullets: shared ground, then real disagreements>

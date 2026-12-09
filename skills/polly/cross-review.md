@@ -4,8 +4,8 @@ Every `IMPLEMENT` deliverable must be verified by an **independent, opposite-ven
 
 ## Cross-Vendor Pairing
 
-- **If `agy-*` (`antigravity`) implemented** → **`glm-pi`** (`pi` / `zai-coding-cn/glm-5.4`) reviews *(or `glm-pi-flash` for tiny, low-risk diffs)*.
-- **If `glm-pi*` (`pi`) implemented** → **`agy-pro`** (`antigravity` / `gemini-4-neon`) reviews *(or `agy-flash` for tiny, low-risk diffs)*.
+- **If `prism` / `radar` (`antigravity`) implemented** → **`forge`** (`pi` / `zai-coding-cn/glm-5.4`) reviews *(or `bolt` for tiny, low-risk diffs)*.
+- **If `forge` / `bolt` (`pi`) implemented** → **`prism`** (`antigravity` / `gemini-4-neon`) reviews *(or `radar` for tiny, low-risk diffs)*.
 
 ## Procedure
 

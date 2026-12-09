@@ -9,8 +9,8 @@ Only parallelize tasks that are **file-disjoint and order-independent**. If task
 ## Procedure
 
 1. **Choose worker per task:**
-   - Heavy/complex changes → `agy-pro` (`antigravity` / `gemini-4-neon`) or `glm-pi` (`pi` / `zai-coding-cn/glm-5.4`)
-   - Small, well-bounded changes → `agy-flash` (`antigravity` / `gemini-4-hydrogen`) or `glm-pi-flash` (`pi` / `zai-coding-cn/glm-5.3-flash`)
+   - Heavy/complex changes → `prism` (`antigravity` / `gemini-4-neon`) or `forge` (`pi` / `zai-coding-cn/glm-5.4`)
+   - Small, well-bounded changes → `radar` (`antigravity` / `gemini-4-hydrogen`) or `bolt` (`pi` / `zai-coding-cn/glm-5.3-flash`)
    - Always pass `{"thought_level": "high"}` (Antigravity) or `{"thinking": "high"}` (Pi).
 2. **Dispatch via `delegate_task` in the same turn:**
    - `role: "implementation"`

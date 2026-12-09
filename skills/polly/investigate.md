@@ -6,9 +6,9 @@ Use for debugging, codebase audits, architecture questions, failure analysis, or
 
 | Task Type | Preferred Dispatch |
 | --- | --- |
-| Quick/targeted lookup | `agy-flash` (`antigravity` / `gemini-4-hydrogen`, `thought_level: "high"`) or `glm-pi-flash` (`pi` / `zai-coding-cn/glm-5.3-flash`, `thinking: "high"`) |
-| Ambiguous or high-stakes question | **Two independent lenses in parallel:** `agy-flash` + `glm-pi-flash` (or `agy-pro` + `glm-pi` for deep architectural/UI analysis) |
-| Visual / screenshot / UI trace | `glm-pi` (`zai-coding-cn/glm-5.4` supports text + image) or `agy-pro` |
+| Quick/targeted lookup | `radar` (`antigravity` / `gemini-4-hydrogen`, `thought_level: "high"`) or `bolt` (`pi` / `zai-coding-cn/glm-5.3-flash`, `thinking: "high"`) |
+| Ambiguous or high-stakes question | **Two independent lenses in parallel:** `radar` + `bolt` (or `prism` + `forge` for deep architectural/UI analysis) |
+| Visual / screenshot / UI trace | `forge` (`zai-coding-cn/glm-5.4` supports text + image) or `prism` |
 
 ## Procedure
 

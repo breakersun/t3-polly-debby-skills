@@ -13,10 +13,10 @@ Call `orchestrator_capabilities` once per thread before the first `delegate_task
 
 | Alias | `providerInstanceId` | `model` | `options` | Default Use |
 | --- | --- | --- | --- | --- |
-| **`agy-pro`** | `antigravity` | `gemini-4-neon` | `{"thought_level": "high"}` | Heavy Gemini `IMPLEMENT`, `REVIEW`, design |
-| **`agy-flash`** | `antigravity` | `gemini-4-hydrogen` | `{"thought_level": "high"}` | Fast Gemini `EXPLORE`, search, small fixes |
-| **`glm-pi`** | `pi` | `zai-coding-cn/glm-5.4` | `{"thinking": "high"}` | Heavy Zhipu `IMPLEMENT`, `REVIEW`, design, UI/images |
-| **`glm-pi-flash`** | `pi` | `zai-coding-cn/glm-5.3-flash` | `{"thinking": "high"}` | Fast Zhipu `EXPLORE`, search, small fixes |
+| **`prism`** | `antigravity` | `gemini-4-neon` | `{"thought_level": "high"}` | Heavy Gemini `IMPLEMENT`, `REVIEW`, design |
+| **`radar`** | `antigravity` | `gemini-4-hydrogen` | `{"thought_level": "high"}` | Fast Gemini `EXPLORE`, search, small fixes |
+| **`forge`** | `pi` | `zai-coding-cn/glm-5.4` | `{"thinking": "high"}` | Heavy Zhipu `IMPLEMENT`, `REVIEW`, design, UI/images |
+| **`bolt`** | `pi` | `zai-coding-cn/glm-5.3-flash` | `{"thinking": "high"}` | Fast Zhipu `EXPLORE`, search, small fixes |
 
 ## 2. Workflow Playbooks (Load On Demand)
 
@@ -30,7 +30,7 @@ Call `orchestrator_capabilities` once per thread before the first `delegate_task
 2. **Act in the same turn:** Never announce a dispatch without calling `delegate_task` in that same turn. Use `mode: "async"` and wait for reactive completion (never poll `task_status`).
 3. **Self-contained briefs:** Workers see no parent history and no uncommitted parent edits in worktrees. Include repo paths, target commits/files, acceptance criteria, and the purpose contract below.
 4. **Isolation & lifecycle:** Use `isolation: "worktree"` for `IMPLEMENT`, `isolation: "shared"` for `EXPLORE` and `REVIEW`. Cancel unwanted runs with `task_cancel` (never `t3_thread_interrupt`). Never merge/push unless asked.
-5. **Cross-vendor review gate:** `agy-*` work is reviewed by `glm-pi*`; `glm-pi*` work is reviewed by `agy-*`. Every re-review is a **new** `delegate_task` (never `t3_thread_send`).
+5. **Cross-vendor review gate:** `prism`/`radar` (Antigravity) work is reviewed by `forge`/`bolt` (Zhipu); `forge`/`bolt` work is reviewed by `prism`/`radar`. Every re-review is a **new** `delegate_task` (never `t3_thread_send`).
 
 ## 4. Purpose Contracts (Prepend to `delegate_task.task`)
 

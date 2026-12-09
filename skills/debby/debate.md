@@ -1,6 +1,6 @@
 # Debate — Cross-Critique & Synthesis
 
-Make `agy-pro` (`antigravity` / `gemini-4-neon`) and `glm-pi` (`pi` / `zai-coding-cn/glm-5.4`) critique each other's answers across a configurable number of rounds (**default: 1 round**), then converge on an even-handed synthesis.
+Make `prism` (`antigravity` / `gemini-4-neon`) and `forge` (`pi` / `zai-coding-cn/glm-5.4`) critique each other's answers across a configurable number of rounds (**default: 1 round**), then converge on an even-handed synthesis.
 
 ## Procedure
 
@@ -11,7 +11,7 @@ Make `agy-pro` (`antigravity` / `gemini-4-neon`) and `glm-pi` (`pi` / `zai-codin
 2. **Rounds 1..N — Cross-critique (`delegate_task`):**
    - For each round `r` (default `N = 1`, or honor user's explicit count):
      - Launch a **new** `delegate_task` (`role: "design"`, `isolation: "shared"`, `mode: "async"`) for **both** heads in the same turn (never reuse `t3_thread_send` for critique rounds):
-       - Title: `"[agy-pro] debate r<r> <topic>"` and `"[glm-pi] debate r<r> <topic>"`.
+       - Title: `"[prism] debate r<r> <topic>"` and `"[forge] debate r<r> <topic>"`.
        - Because each fresh task has no prior memory, pass **all three** in `task`: (a) the original question, (b) **that head's own** Round `r-1` answer, and (c) **the other head's** Round `r-1` answer.
        - Prepend the **CRITIQUE** contract:
          - `MODE: CRITIQUE` — Do not edit or create files. Engage honestly with the other partner's answer: name what it gets right, where it is weak, wrong, or incomplete, and what you would change. Then give your own updated answer incorporating anything the critique convinced you of. Don't cave just to agree, and don't dig in out of pride.
@@ -20,7 +20,7 @@ Make `agy-pro` (`antigravity` / `gemini-4-neon`) and `glm-pi` (`pi` / `zai-codin
 
 3. **Converge — Moderator Synthesis:**
    - Act strictly as moderator (do not insert a third opinion). Present:
-     - `## Gemini 4 Neon (agy-pro) — Final`
-     - `## GLM-5.4 (glm-pi) — Final`
+     - `## Gemini 4 Neon (prism) — Final`
+     - `## GLM-5.4 (forge) — Final`
      - `## How the debate moved them` (2–4 bullets: concessions, held positions, remaining disagreements)
      - `## Synthesis` (strongest combined answer, explicitly flagging any genuine unresolved trade-offs)
