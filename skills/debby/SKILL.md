@@ -14,7 +14,7 @@ Call `orchestrator_capabilities` once per thread before the first `delegate_task
 | Head | `providerInstanceId` | `model` | `options` |
 | --- | --- | --- | --- |
 | **`prism`** | `antigravity` | `gemini-4-neon` | `{"thought_level": "high"}` |
-| **`forge`** | `pi` | `zai-coding-cn/glm-5.4` | `{"thinking": "high"}` |
+| **`forge`** | `claudeAgent` | `claude-opus-5-5` *(→ GLM-5.4)* | `{"effort": "high"}` |
 
 ## 2. Default Workflow (Side-by-Side Brainstorming)
 

@@ -4,8 +4,8 @@ Every `IMPLEMENT` deliverable must be verified by an **independent, opposite-ven
 
 ## Cross-Vendor Pairing
 
-- **If `prism` / `radar` (`antigravity`) implemented** → **`forge`** (`pi` / `zai-coding-cn/glm-5.4`) reviews *(or `bolt` for tiny, low-risk diffs)*.
-- **If `forge` / `bolt` (`pi`) implemented** → **`prism`** (`antigravity` / `gemini-4-neon`) reviews *(or `radar` for tiny, low-risk diffs)*.
+- **If `prism` / `radar` (`antigravity`) implemented** → **`forge`** (`claudeAgent` / `claude-opus-5-5`, GLM-5.4) reviews *(or `bolt` for tiny, low-risk diffs)*.
+- **If `forge` / `bolt` (`claudeAgent`) implemented** → **`prism`** (`antigravity` / `gemini-4-neon`) reviews *(or `radar` for tiny, low-risk diffs)*.
 
 ## Procedure
 

@@ -1,6 +1,6 @@
 ---
 name: polly
-description: Tech-lead multi-agent orchestrator using a fixed 4-subagent roster across Antigravity (Gemini 4) and Pi (Zhipu GLM) with cross-vendor review, parallel fanout, and dual-lens investigation. Use when the user invokes /polly or $polly, asks to orchestrate subagents, or wants parallel implementation with independent cross-vendor code review.
+description: Tech-lead multi-agent orchestrator using a fixed 4-subagent roster across Antigravity (Gemini 4) and Claude Code (Zhipu GLM) with cross-vendor review, parallel fanout, and dual-lens investigation. Use when the user invokes /polly or $polly, asks to orchestrate subagents, or wants parallel implementation with independent cross-vendor code review.
 ---
 
 # Polly — Multi-Vendor Tech-Lead Orchestrator
@@ -15,8 +15,8 @@ Call `orchestrator_capabilities` once per thread before the first `delegate_task
 | --- | --- | --- | --- | --- |
 | **`prism`** | `antigravity` | `gemini-4-neon` | `{"thought_level": "high"}` | Heavy Gemini `IMPLEMENT`, `REVIEW`, design |
 | **`radar`** | `antigravity` | `gemini-4-hydrogen` | `{"thought_level": "high"}` | Fast Gemini `EXPLORE`, search, small fixes |
-| **`forge`** | `pi` | `zai-coding-cn/glm-5.4` | `{"thinking": "high"}` | Heavy Zhipu `IMPLEMENT`, `REVIEW`, design, UI/images |
-| **`bolt`** | `pi` | `zai-coding-cn/glm-5.3-flash` | `{"thinking": "high"}` | Fast Zhipu `EXPLORE`, search, small fixes |
+| **`forge`** | `claudeAgent` | `claude-opus-5-5` *(→ GLM-5.4)* | `{"effort": "high"}` | Heavy Zhipu `IMPLEMENT`, `REVIEW`, design, UI/images |
+| **`bolt`** | `claudeAgent` | `claude-haiku-5-5` *(→ GLM-5.3-Flash)* | `{"effort": "high"}` | Fast Zhipu `EXPLORE`, search, small fixes |
 
 ## 2. Workflow Playbooks (Load On Demand)
 

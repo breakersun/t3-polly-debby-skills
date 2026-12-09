@@ -1,6 +1,6 @@
 # Debate — Cross-Critique & Synthesis
 
-Make `prism` (`antigravity` / `gemini-4-neon`) and `forge` (`pi` / `zai-coding-cn/glm-5.4`) critique each other's answers across a configurable number of rounds (**default: 1 round**), then converge on an even-handed synthesis.
+Make `prism` (`antigravity` / `gemini-4-neon`) and `forge` (`claudeAgent` / `claude-opus-5-5`, GLM-5.4) critique each other's answers across a configurable number of rounds (**default: 1 round**), then converge on an even-handed synthesis.
 
 ## Procedure
 

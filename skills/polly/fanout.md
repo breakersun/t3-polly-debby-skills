@@ -9,9 +9,9 @@ Only parallelize tasks that are **file-disjoint and order-independent**. If task
 ## Procedure
 
 1. **Choose worker per task:**
-   - Heavy/complex changes → `prism` (`antigravity` / `gemini-4-neon`) or `forge` (`pi` / `zai-coding-cn/glm-5.4`)
-   - Small, well-bounded changes → `radar` (`antigravity` / `gemini-4-hydrogen`) or `bolt` (`pi` / `zai-coding-cn/glm-5.3-flash`)
-   - Always pass `{"thought_level": "high"}` (Antigravity) or `{"thinking": "high"}` (Pi).
+   - Heavy/complex changes → `prism` (`antigravity` / `gemini-4-neon`) or `forge` (`claudeAgent` / `claude-opus-5-5`)
+   - Small, well-bounded changes → `radar` (`antigravity` / `gemini-4-hydrogen`) or `bolt` (`claudeAgent` / `claude-haiku-5-5`)
+   - Always pass `{"thought_level": "high"}` (Antigravity) or `{"effort": "high"}` (Claude Code).
 2. **Dispatch via `delegate_task` in the same turn:**
    - `role: "implementation"`
    - `isolation: "worktree"` (never create a child worktree in the shell; T3 Code isolates each worker automatically)
