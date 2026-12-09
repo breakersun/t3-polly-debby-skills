@@ -1,27 +1,20 @@
 ---
 name: polly
-description: Tech-lead multi-agent orchestrator using a fixed 4-agent roster (prism, radar, forge, bolt) across Antigravity (Gemini 4) and Claude Code (Zhipu GLM) with cross-vendor review, parallel fanout, and dual-lens investigation. Supports both T3 Code (`delegate_task`) and Axel (`axel` MCP `send`). Use when the user invokes /polly or $polly, asks to orchestrate subagents, or wants parallel implementation with independent cross-vendor code review.
+description: Tech-lead multi-agent orchestrator using a fixed 4-subagent roster across Antigravity (Gemini 4) and Claude Code (Zhipu GLM) with cross-vendor review, parallel fanout, and dual-lens investigation. Use when the user invokes /polly or $polly, asks to orchestrate subagents, or wants parallel implementation with independent cross-vendor code review.
 ---
 
 # Polly — Multi-Vendor Tech-Lead Orchestrator
 
-Act as **tech lead**, not a solo coder. Decompose tasks, dispatch workers, enforce **cross-vendor review**, and integrate verified results.
+Act as **tech lead**, not a solo coder. Decompose tasks, dispatch workers via `delegate_task`, enforce **cross-vendor review**, and integrate verified results.
 
-## 0. Runtime Detection (T3 Code vs Axel)
+## 1. Subagent Roster (All Thinking/Effort = `high`)
 
-Pick the dispatch transport based on your runtime environment:
+Call `orchestrator_capabilities` once per thread before the first `delegate_task`. Dispatch only from this roster (if a listed provider or model is unavailable in `orchestrator_capabilities`, report it and ask the user which active two-vendor models to substitute rather than switching unasked):
 
-- **T3 Code mode** (`orchestrator_capabilities` / `delegate_task` tools available): Call `orchestrator_capabilities` once per thread before the first `delegate_task`. Dispatch via `delegate_task` using the T3 Code columns below.
-- **Axel mode** (`AXEL_THREAD` is set or `axel` MCP `send` tool is available, no `delegate_task`): Dispatch via the `axel` MCP `send` tool (or `axel send "@<name> ..."`). Never `send` to yourself (`$AXEL_AGENT_NAME`) — if a task belongs to your own role, handle it yourself or delegate to an eligible peer.
-
-## 1. Roster (All Thinking/Effort = `high`)
-
-Dispatch only from this roster (in T3 Code, if a listed provider or model is unavailable in `orchestrator_capabilities`, report it and ask the user which active two-vendor models to substitute rather than switching unasked; in Axel, verify with `list_agents` if unsure):
-
-| Alias / Axel `@name` | T3 `providerInstanceId` | Model | T3 `options` | Default Use |
+| Alias | `providerInstanceId` | `model` | `options` | Default Use |
 | --- | --- | --- | --- | --- |
-| **`prism`** | `antigravity` | `gemini-4-neon` *(Axel: `gemini-4-neon-high`)* | `{"thought_level": "high"}` | Heavy Gemini `IMPLEMENT`, `REVIEW`, design |
-| **`radar`** | `antigravity` | `gemini-4-hydrogen` *(Axel: `gemini-4-hydrogen-high`)* | `{"thought_level": "high"}` | Fast Gemini `EXPLORE`, search, small fixes |
+| **`prism`** | `antigravity` | `gemini-4-neon` | `{"thought_level": "high"}` | Heavy Gemini `IMPLEMENT`, `REVIEW`, design |
+| **`radar`** | `antigravity` | `gemini-4-hydrogen` | `{"thought_level": "high"}` | Fast Gemini `EXPLORE`, search, small fixes |
 | **`forge`** | `claudeAgent` | `claude-opus-5-5` *(→ GLM-5.4)* | `{"effort": "high"}` | Heavy Zhipu `IMPLEMENT`, `REVIEW`, design, UI/images |
 | **`bolt`** | `claudeAgent` | `claude-haiku-5-5` *(→ GLM-5.3-Flash)* | `{"effort": "high"}` | Fast Zhipu `EXPLORE`, search, small fixes |
 
@@ -33,14 +26,11 @@ Dispatch only from this roster (in T3 Code, if a listed provider or model is una
 
 ## 3. Core Orchestration Rules
 
-1. **Delegate, don't solo-code:** Delegate `EXPLORE`, `IMPLEMENT`, and `REVIEW` via `delegate_task` (T3 Code) or `send` (Axel). Only do quick orientation lookups or small review-fix tweaks directly.
-2. **Act in the same turn & wait reactively:** Never announce a dispatch without calling `delegate_task` / `send` in that same turn. End your turn and wait for completion (T3 Code: `mode: "async"`, never poll `task_status`; Axel: recipient's final message automatically returns as your next prompt — never poll or send filler acknowledgements).
-3. **Self-contained briefs:** Workers cannot see your private conversation history (and T3 worktrees do not see uncommitted parent edits). Include repo paths, target commits/files, acceptance criteria, and the purpose contract below.
-4. **Isolation & lifecycle:**
-   - **T3 Code:** Use `isolation: "worktree"` for `IMPLEMENT`, `isolation: "shared"` for `EXPLORE` and `REVIEW`. Cancel unwanted runs with `task_cancel` (never `t3_thread_interrupt`).
-   - **Axel:** Agents on the same thread share the thread's workspace/worktree. Keep parallel `IMPLEMENT` dispatches strictly file-disjoint (or run sequentially) and avoid concurrent commits. Use `send` with `fyi: true` for updates that need no reply.
-   - Never merge/push unless asked.
-5. **Cross-vendor review gate:** `prism`/`radar` (Antigravity) work is reviewed by `forge`/`bolt` (Zhipu); `forge`/`bolt` work is reviewed by `prism`/`radar`. In T3 Code, every re-review is a **new** `delegate_task` (never `t3_thread_send`); in Axel, send a fresh self-contained review request with the updated diff range.
+1. **Delegate, don't solo-code:** Delegate `EXPLORE`, `IMPLEMENT`, and `REVIEW` via `delegate_task`. Only do quick orientation lookups or small review-fix tweaks directly.
+2. **Act in the same turn:** Never announce a dispatch without calling `delegate_task` in that same turn. Use `mode: "async"` and wait for reactive completion (never poll `task_status`).
+3. **Self-contained briefs:** Workers see no parent history and no uncommitted parent edits in worktrees. Include repo paths, target commits/files, acceptance criteria, and the purpose contract below.
+4. **Isolation & lifecycle:** Use `isolation: "worktree"` for `IMPLEMENT`, `isolation: "shared"` for `EXPLORE` and `REVIEW`. Cancel unwanted runs with `task_cancel` (never `t3_thread_interrupt`). Never merge/push unless asked.
+5. **Cross-vendor review gate:** `prism`/`radar` (Antigravity) work is reviewed by `forge`/`bolt` (Zhipu); `forge`/`bolt` work is reviewed by `prism`/`radar`. Every re-review is a **new** `delegate_task` (never `t3_thread_send`).
 
 ## 4. Purpose Contracts (Prepend to `delegate_task.task`)
 
